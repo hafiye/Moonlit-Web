@@ -82,6 +82,7 @@ export const games: Game[] = [
       'A quiet collage game made from real museum objects. Cut, layer and recolor hundreds of pieces from the Smithsonian Open Access collections, make something new every day, and trade collages with strangers by letter.',
     status: 'Coming soon',
     platforms: [],
+    steamUrl: 'https://store.steampowered.com/app/5550560/',
     screenshots: pcShots.map(([img, alt], i) => ({
       img,
       alt,

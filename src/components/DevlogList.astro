@@ -1,10 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { games } from '../data/games';
 
 interface Props { posts: CollectionEntry<'devlog'>[] }
 const { posts } = Astro.props;
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// Which game each post is about, shown in pink next to the date
+const gameName = (slug?: string) => games.find((g) => g.slug === slug)?.name;
 ---
 <ul class="devlog-list">
   {posts.map((post) => (
@@ -14,7 +17,10 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
           <Image src={post.data.cover} alt="" width={480} class="thumb" />
         )}
         <div class="body">
-          <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
+            {gameName(post.data.game) && <span class="game">{gameName(post.data.game)}</span>}
+          </p>
           <h3>{post.data.title}</h3>
           <p>{post.data.description}</p>
           <span class="more">Read the devlog →</span>
@@ -42,8 +48,20 @@ const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', ye
   .card.no-cover { grid-template-columns: 1fr; }
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-  time { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-  h3 { margin: 0.35rem 0 0.4rem; font-size: 1.4rem; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.9rem;
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .game { color: var(--accent); }
+  .game::before { content: '·'; margin-right: 0.9rem; color: var(--muted); }
+  h3 { margin: 0.35rem 0 0.4rem; font-size: 1.4rem; color: var(--text); }
   p { color: var(--muted); margin: 0 0 0.6rem; }
   .more { color: var(--accent-soft); font-size: 0.95rem; }
   @media (max-width: 640px) {
